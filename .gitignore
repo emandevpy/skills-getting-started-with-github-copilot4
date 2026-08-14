@@ -40,3 +40,9 @@ Thumbs.db
 .actrc*
 
 __pycache__/
+# Second Brain
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+second_brain/**/*.db

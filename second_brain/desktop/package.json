@@ -1,0 +1,14 @@
+{
+  "name": "second-brain-desktop",
+  "version": "0.1.0",
+  "description": "Powłoka desktopowa dla asystenta Second Brain",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "SECOND_BRAIN_EXTERNAL_BACKEND=1 electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
