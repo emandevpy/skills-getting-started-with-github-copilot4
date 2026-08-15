@@ -71,6 +71,14 @@ def test_heuristic_extraction_finds_facts_and_rules():
     assert any("zawsze" in p["text"].lower() for p in payload["procedures"])
 
 
+def test_heuristic_extraction_stops_at_conjunction():
+    payload = extract.heuristic_extract("Mieszkam w Gdańsku i pracuję jako programista.")
+    facts = {(f["predicate"], f["object"]) for f in payload["facts"]}
+
+    assert ("mieszka w", "Gdańsku") in facts
+    assert ("pracuje jako", "programista") in facts
+
+
 def test_extract_and_store_creates_core_question(ctx):
     conn, client = ctx
     created = extract.extract_and_store(conn, client, "Mam na imię Emil", "Miło mi!")

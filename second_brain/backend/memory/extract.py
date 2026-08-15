@@ -67,8 +67,20 @@ CORE_SLOTS: list[tuple[str, str]] = [
 ]
 
 
+#: spójniki kończące wartość faktu – „mieszkam w Gdańsku i pracuję jako..."
+#: ma dać „Gdańsku", a nie całą resztę zdania
+CONNECTORS = re.compile(
+    r"\s+(?:i|oraz|albo|lub|ale|lecz|a|czyli|więc|bo|ponieważ|natomiast|zaś)\s+",
+    flags=re.IGNORECASE | re.UNICODE,
+)
+
+
 def _clean(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip(" .,;:!?")
+
+
+def _clean_object(value: str) -> str:
+    return _clean(CONNECTORS.split(_clean(value), maxsplit=1)[0])
 
 
 def heuristic_extract(text: str) -> dict:
@@ -76,7 +88,7 @@ def heuristic_extract(text: str) -> dict:
 
     for pattern, predicate, single in FACT_PATTERNS:
         for match in re.finditer(pattern, text, flags=re.IGNORECASE | re.UNICODE):
-            obj = _clean(match.group(1))
+            obj = _clean_object(match.group(1))
             if len(obj) < 2:
                 continue
             facts.append({
