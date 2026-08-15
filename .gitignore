@@ -41,6 +41,8 @@ Thumbs.db
 
 __pycache__/
 # Second Brain
+# schemat bazy to kod źródłowy, a nie zrzut danych – wyłączamy go spod reguły *.sql
+!second_brain/backend/schema.sql
 .venv/
 __pycache__/
 *.pyc
