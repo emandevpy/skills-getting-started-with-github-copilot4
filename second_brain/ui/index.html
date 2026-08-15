@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Brain</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1 class="logo">🧠 Second&nbsp;Brain</h1>
+    <nav>
+      <button class="nav-item active" data-panel="chat">💬 Rozmowa</button>
+      <button class="nav-item" data-panel="timeline">🕘 Oś czasu <span class="badge" id="badge-episodes">0</span></button>
+      <button class="nav-item" data-panel="knowledge">📚 Wiedza <span class="badge" id="badge-facts">0</span></button>
+      <button class="nav-item" data-panel="rules">⚙️ Zasady <span class="badge" id="badge-procedures">0</span></button>
+      <button class="nav-item" data-panel="questions">❓ Pytania <span class="badge" id="badge-questions">0</span></button>
+      <button class="nav-item" data-panel="settings">🔧 Ustawienia</button>
+    </nav>
+    <div class="status" id="status">łączenie…</div>
+  </aside>
+
+  <main>
+    <!-- ------------------------------------------------------ ROZMOWA -->
+    <section class="panel active" id="panel-chat">
+      <header class="panel-head">
+        <h2>Rozmowa</h2>
+        <button class="ghost" id="btn-close-episode">Zakończ epizod i podsumuj</button>
+      </header>
+      <div class="chat-layout">
+        <div class="chat-column">
+          <div id="messages" class="messages"></div>
+          <form id="chat-form" class="composer">
+            <textarea id="chat-input" rows="2" placeholder="Napisz coś… (Enter wysyła, Shift+Enter = nowa linia)"></textarea>
+            <button type="submit">Wyślij</button>
+          </form>
+        </div>
+        <aside class="recall">
+          <h3>Przywołana pamięć</h3>
+          <div id="recall-list" class="recall-list"><p class="muted">Tu zobaczysz, co asystent sobie przypomniał.</p></div>
+          <h3>Zapamiętane w tej turze</h3>
+          <div id="learned-list" class="recall-list"><p class="muted">—</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------ OŚ CZASU -->
+    <section class="panel" id="panel-timeline">
+      <header class="panel-head"><h2>Pamięć epizodyczna</h2></header>
+      <div id="episodes" class="cards"></div>
+    </section>
+
+    <!-- -------------------------------------------------------- WIEDZA -->
+    <section class="panel" id="panel-knowledge">
+      <header class="panel-head">
+        <h2>Pamięć semantyczna</h2>
+        <form id="fact-form" class="inline-form">
+          <input name="predicate" placeholder="predykat, np. lubi" required>
+          <input name="object" placeholder="wartość, np. kawę" required>
+          <button type="submit">Dodaj fakt</button>
+        </form>
+      </header>
+      <div id="facts" class="cards"></div>
+    </section>
+
+    <!-- -------------------------------------------------------- ZASADY -->
+    <section class="panel" id="panel-rules">
+      <header class="panel-head">
+        <h2>Pamięć proceduralna</h2>
+        <form id="procedure-form" class="inline-form">
+          <input name="name" placeholder="nazwa" required>
+          <input name="text" placeholder="zasada, np. odpowiadaj krótko" required>
+          <button type="submit">Dodaj zasadę</button>
+        </form>
+      </header>
+      <div id="procedures" class="cards"></div>
+    </section>
+
+    <!-- ------------------------------------------------------- PYTANIA -->
+    <section class="panel" id="panel-questions">
+      <header class="panel-head"><h2>Czego asystent o Tobie nie wie</h2></header>
+      <div id="questions" class="cards"></div>
+    </section>
+
+    <!-- ----------------------------------------------------- USTAWIENIA -->
+    <section class="panel" id="panel-settings">
+      <header class="panel-head">
+        <h2>Ustawienia</h2>
+        <button class="ghost" id="btn-test">Testuj połączenie</button>
+      </header>
+      <form id="settings-form" class="settings-form">
+        <label>Provider
+          <select name="provider">
+            <option value="offline">offline (bez modelu)</option>
+            <option value="lmstudio">LM Studio (port 1234)</option>
+            <option value="local">local (Ollama / llama.cpp, port 11434)</option>
+            <option value="proxy">proxy (llmproxy / LiteLLM / OpenRouter)</option>
+          </select>
+        </label>
+        <label>Endpoint (base_url)<input name="base_url" placeholder="http://127.0.0.1:1234/v1"></label>
+        <label>Klucz API<input name="api_key" type="password" placeholder="pozostaw *** aby nie zmieniać"></label>
+        <label>Model czatu<input name="chat_model" list="model-list" placeholder="puste = pierwszy dostępny"></label>
+        <datalist id="model-list"></datalist>
+        <label>Model embeddingów<input name="embed_model" list="model-list"></label>
+        <label>Wymiar embeddingu<input name="embed_dim" type="number" min="8"></label>
+        <label>Temperatura<input name="temperature" type="number" step="0.1" min="0" max="2"></label>
+        <label>Ile wspomnień do promptu<input name="recall_top_k" type="number" min="1" max="50"></label>
+        <label>Historia (wiadomości)<input name="history_turns" type="number" min="2" max="50"></label>
+        <label>Podsumuj epizod po N wiadomościach<input name="summarize_after" type="number" min="4" max="200"></label>
+        <label class="checkbox"><input name="ask_questions" type="checkbox"> Asystent sam dopytuje o braki</label>
+        <div class="form-actions">
+          <button type="submit">Zapisz</button>
+          <button type="button" class="ghost" id="btn-detect-dim">Wykryj wymiar i przelicz</button>
+          <button type="button" class="ghost" id="btn-reindex">Przelicz embeddingi</button>
+        </div>
+      </form>
+      <p class="muted" id="settings-info"></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
