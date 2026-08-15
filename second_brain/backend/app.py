@@ -92,6 +92,22 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     def reindex():
         return {"reindexed": assistant().reindex()}
 
+    @app.post("/api/embed-dim/detect")
+    def detect_embed_dim():
+        """Pyta model embeddingów o wymiar wektora, zapisuje go i przebudowuje indeks."""
+        agent = assistant()
+        try:
+            dim = agent.client.probe_embed_dim()
+        except LLMError as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+        if dim == agent.cfg.embed_dim:
+            return {"embed_dim": dim, "changed": False, "reindexed": 0}
+
+        new_cfg = save_config(agent.cfg, {"embed_dim": dim})
+        agent.apply_config(new_cfg)
+        return {"embed_dim": dim, "changed": True, "reindexed": agent.reindex()}
+
     # --------------------------------------------------------------- czat
     @app.post("/api/chat")
     def chat(request: ChatRequest):

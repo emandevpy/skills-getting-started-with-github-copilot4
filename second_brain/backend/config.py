@@ -21,6 +21,8 @@ DEFAULT_HOME = Path(os.environ.get("SECOND_BRAIN_HOME", Path.home() / ".second-b
 # odpowiedzi budowane są deterministycznie z pamięci (przydatne w testach i demo).
 PROVIDER_PRESETS = {
     "local": {"base_url": "http://127.0.0.1:11434/v1", "chat_model": "llama3.1", "embed_model": "nomic-embed-text"},
+    "lmstudio": {"base_url": "http://127.0.0.1:1234/v1", "chat_model": "",
+                 "embed_model": "text-embedding-nomic-embed-text-v1.5"},
     "proxy": {"base_url": "http://127.0.0.1:4000/v1", "chat_model": "gpt-4o-mini", "embed_model": "text-embedding-3-small"},
     "offline": {"base_url": "", "chat_model": "offline", "embed_model": "hash"},
 }

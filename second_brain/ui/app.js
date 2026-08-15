@@ -269,8 +269,34 @@ $("#settings-form").addEventListener("submit", async (event) => {
 });
 
 $("#btn-test").addEventListener("click", async () => {
+  $("#settings-info").textContent = "Sprawdzam połączenie…";
   const status = await api("/api/provider/status");
   $("#settings-info").textContent = `${status.ok ? "✅" : "❌"} ${status.provider}: ${status.detail}`;
+
+  // wykryte modele podpowiadamy w polach "Model czatu" i "Model embeddingów"
+  const datalist = $("#model-list");
+  datalist.replaceChildren();
+  for (const id of status.models || []) {
+    const option = document.createElement("option");
+    option.value = id;
+    datalist.append(option);
+  }
+  if (status.models?.length) {
+    $("#settings-info").textContent += ` — ${status.models.join(", ")}`;
+  }
+});
+
+$("#btn-detect-dim").addEventListener("click", async () => {
+  $("#settings-info").textContent = "Pytam model o wymiar wektora…";
+  try {
+    const result = await api("/api/embed-dim/detect", { method: "POST" });
+    $("#settings-info").textContent = result.changed
+      ? `Wymiar embeddingu: ${result.embed_dim}. Przeliczono ${result.reindexed} wpisów.`
+      : `Wymiar embeddingu już poprawny (${result.embed_dim}).`;
+    loadSettings();
+  } catch (error) {
+    $("#settings-info").textContent = `❌ ${error.message}`;
+  }
 });
 
 $("#btn-reindex").addEventListener("click", async () => {

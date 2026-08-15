@@ -101,13 +101,23 @@ Wszystkie trzy tryby to ten sam klient, różnią się `base_url`, kluczem i naz
 
 | Tryb | `base_url` | Zastosowanie |
 |---|---|---|
-| `local` | `http://127.0.0.1:11434/v1` | Ollama / llama.cpp / LM Studio — dane nie wychodzą z komputera |
+| `lmstudio` | `http://127.0.0.1:1234/v1` | LM Studio — dane nie wychodzą z komputera |
+| `local` | `http://127.0.0.1:11434/v1` | Ollama / llama.cpp — jw. |
 | `proxy` | np. `http://127.0.0.1:4000/v1` | llmproxy / LiteLLM / OpenRouter — duże modele, jeden klucz |
 | `offline` | — | bez modelu: odpowiedzi z pamięci, embeddingi hashowane (demo i testy) |
 
-Zmiana modelu embeddingów zmienia wymiar wektora, dlatego wymiar jest zapisany w bazie
-(`meta.embed_dim`); niezgodność ustawia flagę `needs_reindex`, a przycisk **Przelicz
-embeddingi** przebudowuje indeks. Klucz API nigdy nie wraca do UI w jawnej postaci (`***`).
+Konfiguracja lokalnego serwera ma trzy klasyczne pułapki i każda ma tu obsługę:
+
+- **inny port niż się wydaje** — presety wpisują właściwy adres, a błąd połączenia mówi
+  wprost, którego serwera brakuje („Uruchom serwer w LM Studio: Developer → Start Server");
+- **nieznana nazwa modelu** — puste pole *Model czatu* oznacza „pierwszy załadowany",
+  a test połączenia wypisuje identyfikatory z `GET /v1/models` i podpowiada je w formularzu;
+- **wymiar embeddingu** — zapisany w bazie (`meta.embed_dim`); przycisk **Wykryj wymiar
+  i przelicz** pyta model o próbny wektor, zapisuje wymiar i przebudowuje indeks.
+
+Dodatkowo: serwery odrzucające `response_format` dostają automatyczną ponowną próbę bez
+tego pola, więc ekstrakcja wiedzy działa też na modelach bez trybu JSON. Klucz API nigdy
+nie wraca do UI w jawnej postaci (`***`).
 
 ## 7. Panele
 

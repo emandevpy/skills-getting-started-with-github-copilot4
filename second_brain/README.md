@@ -26,13 +26,23 @@ odpowiedzi są budowane z przywołanych wspomnień. Model podłączasz w panelu 
 
 ## Podłączenie modelu
 
-| Tryb | Endpoint | Przykład |
+| Tryb | Endpoint | Uwagi |
 |---|---|---|
-| lokalny | `http://127.0.0.1:11434/v1` | Ollama: `ollama pull llama3.1 && ollama pull nomic-embed-text` |
-| llmproxy | `http://127.0.0.1:4000/v1` | LiteLLM / OpenRouter / własny gateway + klucz API |
+| `lmstudio` | `http://127.0.0.1:1234/v1` | LM Studio — włącz serwer: zakładka **Developer → Start Server** |
+| `local` | `http://127.0.0.1:11434/v1` | Ollama: `ollama pull llama3.1 && ollama pull nomic-embed-text` |
+| `proxy` | `http://127.0.0.1:4000/v1` | llmproxy / LiteLLM / OpenRouter + klucz API |
 
-Po zmianie **modelu embeddingów** ustaw właściwy `embed_dim` (np. 768 dla `nomic-embed-text`,
-1536 dla `text-embedding-3-small`) i kliknij **Przelicz embeddingi**.
+**LM Studio krok po kroku:** załaduj model czatu i model embeddingów (np.
+`text-embedding-nomic-embed-text-v1.5`), włącz serwer, w panelu **Ustawienia** wybierz
+providera `LM Studio` i zapisz. Potem **Testuj połączenie** — wypisze nazwy załadowanych
+modeli i podpowie je w polach. Na koniec **Wykryj wymiar i przelicz**.
+
+Pole *Model czatu* możesz zostawić puste — aplikacja weźmie pierwszy załadowany model.
+
+Wymiar wektora różni się między modelami embeddingów (768 dla `nomic-embed-text`, 1536 dla
+`text-embedding-3-small`), a baza musi go znać. Zamiast szukać go w dokumentacji, kliknij
+**Wykryj wymiar i przelicz** — aplikacja zapyta model o próbny wektor, zapisze wymiar
+i przebuduje indeks.
 
 Konfigurację można też podać zmiennymi środowiskowymi, np.:
 
